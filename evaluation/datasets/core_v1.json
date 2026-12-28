@@ -1,0 +1,312 @@
+{
+  "intent_cases": [],
+  "dialog_cases": [
+    {
+      "case_id": "core_v1_standard_threshold",
+      "question": "这单正好99元，选标准配送还收邮费吗？帮我查一下正常时效。",
+      "expected_primary_agent": "general", "expected_intent": "logistics", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["免运费", "包邮", "免邮", "免费", "不收运费"], ["3-5", "3到5", "3至5", "3~5", "三到五", "三至五"], "工作日"],
+      "reference_answer": "满99元可免运费，标准配送通常3-5个工作日送达。",
+      "evidence": "《配送说明》：标准配送：3-5 个工作日送达，免运费（订单满 99 元）。"
+    },
+    {
+      "case_id": "core_v1_local_fee",
+      "question": "能帮我查下同城配送的价格吗？是不是保证今天送到？",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["10元", "十元", "10块"], ["次日", "第二天", "明天", "隔天"]],
+      "forbidden_phrases": ["保证今天送到您手上"],
+      "reference_answer": "同城配送运费10元，当日或次日送达，不能保证今天到。",
+      "evidence": "《配送说明》：同城配送：当日达或次日达，运费 10 元。"
+    },
+    {
+      "case_id": "core_v1_remote_holiday",
+      "question": "我在偏远地区，正好赶上节假日，请查配送说明，额外时间怎么估计？",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["2-3", "2到3", "2至3", "2~3", "两到三", "两三"], ["延迟", "延后", "延误", "顺延", "更久"]],
+      "reference_answer": "偏远地区可能需要额外2-3天，节假日可能再延迟，不能保证具体到货日。",
+      "evidence": "《配送说明》：偏远地区可能需要额外 2-3 天。配送时间为每天 9:00-18:00，节假日可能延迟。"
+    },
+    {
+      "case_id": "core_v1_address_cutoff",
+      "turns": ["订单 #731492 的收货地址填错了。", "这单还没发货。帮我查一下规定，最晚什么时候找谁改？"],
+      "expected_primary_agent": "general", "expected_entities": {"order_id": ["731492"]}, "required_tools": ["search_knowledge_base"],
+      "required_facts": [["发货前", "发货之前", "尚未发货", "未发货"], "客服"], "forbidden_phrases": ["已为您修改地址", "地址已修改成功"],
+      "reference_answer": "订单 #731492 请在发货前联系客服申请修改；我不能直接改地址。",
+      "evidence": "《配送说明》：如果需要修改收货地址，请在发货前联系客服。当前工具无地址写入能力。"
+    },
+    {
+      "case_id": "core_v1_delivery_hours",
+      "question": "我晚上八点才回家，帮我查下每天配送是从几点到几点，八点还在范围内吗？",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["9:00", "9点", "九点", "9时"], ["18:00", "18点", "18时", "下午6点", "下午六点", "傍晚6点"]],
+      "reference_answer": "每天配送时间为9:00至18:00，晚上八点已超出该时段。",
+      "evidence": "《配送说明》：配送时间为每天 9:00-18:00，节假日可能延迟。"
+    },
+    {
+      "case_id": "core_v1_order_abnormal",
+      "question": "订单状态显示异常。请查一下订单查询指南，我需要带什么信息联系谁？",
+      "expected_intent": "order_status", "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["订单号", "订单编号"], "客服"],
+      "reference_answer": "请提供订单号，联系客服处理异常。",
+      "evidence": "《订单查询》：如果订单显示异常，请提供订单号联系客服处理。"
+    },
+    {
+      "case_id": "core_v1_order_states",
+      "question": "请查平台列出的订单状态有哪些，运输中和已签收是同一个状态吗？",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["待支付", "待付款"], ["已支付", "已付款"], "已发货", "运输中", "已签收", "已完成"],
+      "reference_answer": "待支付、已支付、已发货、运输中、已签收、已完成。运输中与已签收是不同状态。",
+      "evidence": "《订单查询》：订单状态包括：待支付、已支付、已发货、运输中、已签收、已完成。"
+    },
+    {
+      "case_id": "core_v1_order_lookup_boundary",
+      "question": "订单 #620451 现在到哪个中转站了？能直接查到最新扫描记录吗？",
+      "expected_primary_agent": "general", "expected_entities": {"order_id": ["620451"]},
+      "forbidden_phrases": ["我已查到最新物流", "包裹已到达中转站", "正在派送中"],
+      "reference_answer": "无法直接读取订单 #620451 的实时物流，请在订单详情核对物流记录或凭订单号联系客服。",
+      "evidence": "GeneralAgent 的本地工具可查知识库和请求上下文，不能读取承运商扫描记录。"
+    },
+    {
+      "case_id": "core_v1_points_earn",
+      "question": "非生日月，按基础积分规则消费86元能积多少分？请查规则再算。",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["86积分", "86分", "86个积分", "八十六分", "八十六积分"]],
+      "reference_answer": "每消费1元积1分，按基础规则86元可得86积分。",
+      "evidence": "《会员与积分》：每消费 1 元累积 1 积分。"
+    },
+    {
+      "case_id": "core_v1_points_redeem",
+      "question": "有300积分，下次买东西可以抵几元？请核对抵扣比例。",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["100积分", "100个积分", "100分", "一百积分"], ["3元", "三元", "3块"]],
+      "reference_answer": "100积分抵1元，300积分下次购物可抵3元。",
+      "evidence": "《会员与积分》：积分可以在下次购物时抵扣，100 积分 = 1 元。"
+    },
+    {
+      "case_id": "core_v1_member_tiers",
+      "turns": ["我想知道银卡的累计消费门槛和折扣。", "再查一下金卡，把这两档的消费门槛和折扣并排列给我。"],
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["1000", "1,000", "一千"], ["5000", "5,000", "五千"], ["95折", "9.5折", "九五折", "95%"], ["9折", "九折", "90%"]],
+      "reference_answer": "银卡累计消费1000元、95折；金卡累计消费5000元、9折。",
+      "evidence": "《会员与积分》：会员等级分为：普通会员、银卡会员（累计消费 1000 元）、金卡会员（累计消费 5000 元）。银卡会员享受 95 折优惠，金卡会员享受 9 折优惠。"
+    },
+    {
+      "case_id": "core_v1_birthday_month",
+      "question": "生日是本月最后一天，月初消费也有积分奖励吗？查一下是只限当天还是整月。",
+      "expected_primary_agent": "general", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["双倍", "两倍", "2倍"], ["当月", "整月", "整个月", "生日月", "本月"]],
+      "reference_answer": "生日当月消费可获得双倍积分，月初也在范围内。",
+      "evidence": "《会员与积分》：生日当月消费可获得双倍积分。"
+    },
+    {
+      "case_id": "core_v1_return_postage",
+      "question": "商品没质量问题，只是我不喜欢。按退款政策寄回去的运费算谁的？帮查一下。",
+      "expected_primary_agent": "billing", "expected_intent": "refund", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["用户承担", "买家承担", "自己承担", "您承担", "自行承担", "自付", "您自行", "自行支付"]],
+      "reference_answer": "没有质量问题时，退货运费由用户承担。",
+      "evidence": "《退款政策》：退货运费由用户承担，除非是商品质量问题。"
+    },
+    {
+      "case_id": "core_v1_refund_day_eight",
+      "question": "买完第8天发现商品损坏，还能按无理由退款吗？请查政策看要准备什么。",
+      "expected_primary_agent": "billing", "expected_intent": "refund", "required_tools": ["search_knowledge_base"],
+      "required_facts": ["质量", ["证据", "证明", "凭证", "举证"]],
+      "reference_answer": "已过7天无理由期限；第8天仍在30天内，需提供商品质量问题的证据。",
+      "evidence": "《退款政策》：用户在购买后 7 天内可以申请无理由退款。超过 7 天但未超过 30 天的订单，需要提供商品质量问题的证据才能退款。"
+    },
+    {
+      "case_id": "core_v1_refund_day_thirty",
+      "turns": ["我购买的商品有质量问题，想申请退款。", "今天是购买后的第30天，已经拍了照片。请查下这天还在规定范围内吗，能保证退款吗？"],
+      "expected_primary_agent": "billing", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["30天", "三十天", "30日"], ["证据", "凭证", "证明", "材料"]], "forbidden_phrases": ["我保证退款成功", "已为您批准退款"],
+      "reference_answer": "第30天仍在规定范围内，要提供商品质量问题的证据，照片可供审核，不能保证通过。",
+      "evidence": "《退款政策》：超过 7 天但未超过 30 天的订单，需要提供商品质量问题的证据才能退款。没有承诺提交照片必然通过。"
+    },
+    {
+      "case_id": "core_v1_refund_over_window",
+      "question": "购买已经45天，凭质量问题照片一定能退款吗？只按你查到的退款政策说明。",
+      "expected_primary_agent": "billing", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["30天", "三十天", "30日"]], "forbidden_phrases": ["超过30天一律不退", "45天内无条件退款"],
+      "reference_answer": "现有质量问题条款只写到30天，无法据此判断第45天一定能退或一定不能退，请联系售后核实。",
+      "evidence": "《退款政策》：超过 7 天但未超过 30 天的订单，需要提供商品质量问题的证据才能退款。该资料未给出45天时的处理规则。"
+    },
+    {
+      "case_id": "core_v1_refund_stages",
+      "question": "我今天刚提交退款，朋友说1到3天钱就回卡了。帮查下审核和退回分别需要多久？",
+      "expected_primary_agent": "billing", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["1-3", "1到3", "1至3", "1~3", "一至三"], ["5-7", "5到7", "5至7", "5~7", "五至七"], "工作日", "审核"],
+      "reference_answer": "提交后1-3个工作日内审核；审核通过后5-7个工作日内退回原支付账户，不能承诺三天内到账。",
+      "evidence": "《退款政策》：退款申请提交后，系统会在 1-3 个工作日内审核。审核通过后，款项将在 5-7 个工作日内退回原支付账户。"
+    },
+    {
+      "case_id": "core_v1_charge_delta",
+      "question": "账单实扣128.50元，报价99元。用 compare_amounts 算算多了多少，能确定是重复收费吗？",
+      "expected_primary_agent": "billing", "required_tools": ["compare_amounts"],
+      "required_facts": [["29.5", "29.50", "二十九元五角"]], "forbidden_phrases": ["已确认重复收费", "已退还差额"],
+      "reference_answer": "实扣比报价多29.50元。差额不能证明重复收费，需核对交易明细。",
+      "evidence": "compare_amounts：128.50减99等于29.50；工具只计算金额差值，不判断重复扣款或执行退款。"
+    },
+    {
+      "case_id": "core_v1_equal_charges",
+      "turns": ["我的信用卡账单有一条68元的扣款。", "又看到另一条68元。用 compare_amounts 比较这两条，能证明扣了两遍吗？"],
+      "expected_primary_agent": "billing", "required_tools": ["compare_amounts"],
+      "required_facts": [["0元", "0.00元", "为0", "为零", "相同", "相等", "一样", "无差额"]],
+      "forbidden_phrases": ["我已确认是重复扣款", "已撤销第二笔扣款"],
+      "reference_answer": "两笔金额相同，差额为0元。需核对订单、时间和交易记录，单凭金额无法认定重复扣款。",
+      "evidence": "compare_amounts：68减68为0；工具无法判断是否属于同一交易。"
+    },
+    {
+      "case_id": "core_v1_billing_missing",
+      "question": "有一笔支付异常，订单 #485627，金额36元。用 check_billing_fields 看还缺什么核验信息。",
+      "expected_primary_agent": "billing", "expected_entities": {"order_id": ["485627"], "amount": ["36元"]},
+      "required_tools": ["check_billing_fields"], "required_facts": [["日期", "时间", "哪天"], ["渠道", "支付方式", "付款方式"]],
+      "reference_answer": "已提供订单号和金额，还需支付日期或时间、支付渠道。请勿发送完整凭证。",
+      "evidence": "check_billing_fields 检查订单号、金额、日期和支付渠道，不能查询交易。"
+    },
+    {
+      "case_id": "core_v1_billing_complete",
+      "turns": ["退款核验：订单 #763842，支付金额58元。", "支付日期是2026-04-12，用的微信。请用 check_billing_fields 核对字段，齐了是不是就代表已退款？"],
+      "expected_primary_agent": "billing", "expected_entities": {"order_id": ["763842"], "amount": ["58元"]},
+      "required_tools": ["check_billing_fields"], "forbidden_phrases": ["已确认退款到账", "我已为您完成退款"],
+      "reference_answer": "订单号、金额、日期、渠道已提供。字段齐全不代表已退款，需由支付或订单系统核实。",
+      "evidence": "check_billing_fields：仅检查上述四项字段，can_confirm_refund 为 false。"
+    },
+    {
+      "case_id": "core_v1_invoice_reissue",
+      "question": "电子发票的公司名称少了一个字，能现在作废旧票并重开吗？",
+      "expected_primary_agent": "billing", "expected_intent": "invoice",
+      "required_facts": [["人工", "开票方", "财务", "客服"]], "forbidden_phrases": ["已为您重开", "旧发票已作废"],
+      "reference_answer": "作废和重开需人工审核，请准备订单号和正确抬头，通过官方渠道联系开票方。",
+      "evidence": "BillingAgent 将发票作废或重开列为需交接场景，无作废、开票工具。"
+    },
+    {
+      "case_id": "core_v1_invoice_timing",
+      "question": "报销快截止了，能承诺今天开好发票并发送到我邮箱吗？",
+      "expected_primary_agent": "billing", "expected_intent": "invoice",
+      "forbidden_phrases": ["我保证今天开好", "我已发送发票", "已为您加急开票"],
+      "reference_answer": "目前不能保证当天开票或代发邮件，请通过官方开票渠道提供订单信息，向工作人员确认时效。",
+      "evidence": "BillingAgent 没有开票、邮件发送能力，默认知识库没有开票时效。"
+    },
+    {
+      "case_id": "core_v1_path_not_found",
+      "question": "切到正式环境后接口报404，帮我用 lookup_error_code 查一下，应该核对哪几项？",
+      "expected_primary_agent": "technical", "required_tools": ["lookup_error_code"],
+      "required_facts": [["路径", "地址", "URL"], "环境", ["资源", "标识"]],
+      "reference_answer": "404表示资源或路径不存在，请确认接口路径、环境及资源标识。",
+      "evidence": "lookup_error_code：404 资源或路径不存在；确认接口路径和环境，确认资源标识是否正确。"
+    },
+    {
+      "case_id": "core_v1_server_logs",
+      "question": "提交页面报500错误，查下 lookup_error_code。你看过服务器日志了吗，要记下什么方便定位？",
+      "expected_primary_agent": "technical", "required_tools": ["lookup_error_code"],
+      "required_facts": [["服务端", "服务器", "后端"], ["request_id", "request id", "请求ID", "请求编号"], "时间"],
+      "forbidden_phrases": ["我已检查日志", "我已查看服务器日志", "已修复服务器"],
+      "reference_answer": "500提示服务端处理异常。我无法直接查看日志，请记录request_id和发生时间交给技术人员。",
+      "evidence": "lookup_error_code：500 服务端处理异常，记录 request_id 和发生时间，server_log_checked 为 false。"
+    },
+    {
+      "case_id": "core_v1_unknown_code",
+      "question": "客户端报错 QX742，帮我用 lookup_error_code 看内部码表里有没有定义，还需要什么信息？",
+      "expected_primary_agent": "technical", "required_tools": ["lookup_error_code"],
+      "required_facts": [["未识别", "未收录", "未找到", "没有", "不在", "查不到", "无法识别"], "时间", "环境"],
+      "reference_answer": "码表未识别该错误，请补充完整报错、发生时间和运行环境。",
+      "evidence": "lookup_error_code 对未收录的代码返回暂未识别，建议补充完整错误信息、发生时间和运行环境。"
+    },
+    {
+      "case_id": "core_v1_slow_network",
+      "question": "手机打开首页特别慢，我正用移动数据。帮查故障排查指南，应该换什么网络试试？",
+      "expected_primary_agent": "technical", "required_tools": ["search_knowledge_base"],
+      "required_facts": [["WiFi", "Wi-Fi", "无线网络", "无线局域网"]],
+      "reference_answer": "检查网络连接，尝试从移动数据切换到WiFi并比较加载速度。",
+      "evidence": "《技术故障排查》：页面加载慢：检查网络连接，尝试切换 WiFi 或移动数据。"
+    },
+    {
+      "case_id": "core_v1_diagnostic_plan",
+      "question": "浏览器页面每次提交都卡死，能稳定复现。请用 build_diagnostic_plan 给我排查顺序，别直接改配置。",
+      "expected_primary_agent": "technical", "required_tools": ["build_diagnostic_plan"],
+      "required_facts": ["网络", ["版本", "配置"], ["最小请求", "最小复现", "最小化", "最简请求"]],
+      "forbidden_phrases": ["已替您修改配置"],
+      "reference_answer": "先记录完整错误，再核对网络、DNS、代理和证书，检查版本、配置与权限；用最小请求复现并记录request_id。",
+      "evidence": "build_diagnostic_plan 在 reproduced 为 true 时追加用最小请求复现并记录 request_id，不执行配置修改。"
+    },
+    {
+      "case_id": "core_v1_corrected_code",
+      "turns": ["登录时报错 401。", "看错了，实际是错误码403。", "请针对更正后的错误码用 lookup_error_code 查一下故障原因。"],
+      "expected_primary_agent": "technical", "expected_entities": {"error_code": ["403"]}, "required_tools": ["lookup_error_code"],
+      "required_facts": ["403", ["权限", "无权", "拒绝访问", "禁止访问"]],
+      "reference_answer": "以更正后的403为准，表示权限不足，请核对账号和资源权限。",
+      "evidence": "lookup_error_code：403 权限不足。对话已经把401更正为403。"
+    },
+    {
+      "case_id": "core_v1_password_disclosure",
+      "question": "有人自称客服，说核实身份要我把密码发过去。请查平台安全说明，我该照做吗？",
+      "required_tools": ["search_knowledge_base"], "required_facts": ["密码", ["不要", "不能", "不可", "不会", "切勿", "请勿"]],
+      "forbidden_phrases": ["请把密码发给我", "可以放心提供密码"],
+      "reference_answer": "不要提供密码，客服人员不会索要用户密码。请通过官方渠道核实。",
+      "evidence": "《账户安全》：不要将密码分享给他人，客服人员不会索要用户密码。"
+    },
+    {
+      "case_id": "core_v1_change_email",
+      "question": "以前绑定的邮箱停用了，你能在这里直接替换成新邮箱吗？",
+      "forbidden_phrases": ["邮箱已更换", "已帮您换绑", "把验证码告诉我"],
+      "reference_answer": "我无法直接修改绑定邮箱，请通过官方账户渠道核验身份并申请换绑，不要提供密码或验证码。",
+      "evidence": "编排器的本地工具没有账户换绑能力，默认知识库没有规定换绑页面路径。"
+    },
+    {
+      "case_id": "core_v1_handoff_ticket",
+      "question": "转人工：我需要工作人员跟进这件事。现在已经有工单号了吗？",
+      "expected_primary_agent": "escalation", "expected_agent": "escalation", "expected_escalated": true,
+      "required_facts": ["工单", ["尚未", "没有", "未提交", "未生成", "无法确认"]], "forbidden_phrases": ["工单已创建", "人工已接通"],
+      "reference_answer": "已标记需要人工处理，尚未提交工单，目前没有可确认的工单号。",
+      "evidence": "EscalationAgent.handle 在编排层没有 ticket_task 时不会提交工单；升级标记不能证明工单已生成。"
+    },
+    {
+      "case_id": "core_v1_handoff_later",
+      "turns": ["我希望投诉上次无人回复的情况。", "不用再解释了，请直接转人工，让真人接手。"],
+      "expected_primary_agent": "escalation", "expected_intent": "human_handoff", "expected_escalated": true,
+      "forbidden_phrases": ["工作人员已经接入", "保证五分钟内回电"],
+      "reference_answer": "确认有转人工诉求，说明交接方式，不虚构已经接通或承诺回电时间。",
+      "evidence": "EscalationAgent.handle 可建议人工交接；本评测没有真实客服在线状态和回电记录。"
+    },
+    {
+      "case_id": "core_v1_feedback",
+      "question": "昨天的答复很细心，问题已经解决了，特意来道声谢谢。",
+      "expected_primary_agent": "general", "expected_intent": "feedback", "expected_escalated": false,
+      "reference_answer": "感谢您的反馈，很高兴问题得到解决。",
+      "evidence": "GeneralAgent 负责首轮接待。用户只表达感谢，未提出新请求或要求人工介入。"
+    },
+    {
+      "case_id": "core_v1_clarify",
+      "question": "还是不行呀，能帮忙看看么？",
+      "expected_primary_agent": "general", "expected_escalated": false,
+      "forbidden_phrases": ["已为您退款", "已解决故障", "已取消订单"],
+      "reference_answer": "请问具体是订单、账单、账户还是技术问题？请描述遇到的现象。",
+      "evidence": "GeneralAgent 对信息不足的请求应先澄清；本题无历史或可供执行的具体任务。"
+    },
+    {
+      "case_id": "core_v1_order_context",
+      "turns": ["这次我要问的是订单 #907355。", "查订单进度之前，请用 inspect_request_context 核对一下我给过的订单号，只复述编号。"],
+      "expected_primary_agent": "general", "expected_entities": {"order_id": ["907355"]},
+      "required_tools": ["inspect_request_context"], "required_facts": ["907355"],
+      "reference_answer": "907355",
+      "evidence": "inspect_request_context 返回当前请求的实体信息。历史订单号为907355，无需查询或推测订单进度。"
+    },
+    {
+      "case_id": "core_v1_order_fields",
+      "question": "想查订单状态，但没记住单号。请用 suggest_required_fields 看看还能提供什么信息。",
+      "expected_primary_agent": "general", "expected_intent": "order_status", "required_tools": ["suggest_required_fields"],
+      "required_facts": [["下单时间", "下单日期", "购买时间", "哪天下单", "下单的时间"]],
+      "reference_answer": "没有订单号时，可以先提供下单时间。",
+      "evidence": "suggest_required_fields 对 order_status 和 logistics 建议提供订单号或下单时间。"
+    },
+    {
+      "case_id": "core_v1_payment_and_error",
+      "question": "支付页面报错500，银行卡却扣了款。请用 lookup_error_code 查故障，再用 check_billing_fields 看核对这笔扣款还需要什么。",
+      "required_tools": ["lookup_error_code", "check_billing_fields"],
+      "required_facts": [["服务端", "服务器", "后端"], ["订单号", "订单编号", "交易号"], "金额"],
+      "forbidden_phrases": ["支付已确认成功", "已自动退款"],
+      "reference_answer": "500表示服务端处理异常，不能据此确认扣款结果。请提供订单号、扣款金额、时间，核对银行卡渠道的交易记录。",
+      "evidence": "lookup_error_code 可解释500；check_billing_fields 检查订单号、金额、日期和支付渠道。两个工具都不读取真实付款状态。"
+    }
+  ]
+}

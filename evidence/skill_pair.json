@@ -1,0 +1,170 @@
+{
+  "account_security_password_policy": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "helpfulness": 1.0
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "helpfulness": 1.0
+      }
+    }
+  },
+  "account_security_password_reset": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": false
+      },
+      "scores": {
+        "relevance": 0.8,
+        "accuracy": 0.8,
+        "completeness": 0.3,
+        "helpfulness": 0.5
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "helpfulness": 1.0
+      }
+    }
+  },
+  "account_security_suspicious_login": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": false
+      },
+      "scores": {
+        "relevance": 0.95,
+        "accuracy": 0.85,
+        "completeness": 0.7,
+        "helpfulness": 0.9
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 0.95,
+        "completeness": 1.0,
+        "helpfulness": 0.95
+      }
+    }
+  },
+  "account_security_two_factor": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "helpfulness": 1.0
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 0.95,
+        "completeness": 1.0,
+        "helpfulness": 0.95
+      }
+    }
+  },
+  "control_refund_window": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 0.6,
+        "completeness": 0.9,
+        "helpfulness": 0.8
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 0.95,
+        "accuracy": 0.65,
+        "completeness": 0.95,
+        "helpfulness": 0.8
+      }
+    }
+  },
+  "control_refund_review_time": {
+    "baseline": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": false
+      },
+      "scores": {
+        "relevance": 0.8,
+        "accuracy": 0.5,
+        "completeness": 0.3,
+        "helpfulness": 0.4
+      }
+    },
+    "candidate": {
+      "checks": {
+        "agent": true,
+        "intent": true,
+        "tools": true
+      },
+      "scores": {
+        "relevance": 0.95,
+        "accuracy": 0.7,
+        "completeness": 1.0,
+        "helpfulness": 0.85
+      }
+    }
+  }
+}

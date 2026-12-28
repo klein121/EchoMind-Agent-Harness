@@ -1,0 +1,127 @@
+{
+  "intent_cases": [],
+  "dialog_cases": [
+    {
+      "case_id": "dev_v2_logistics_update",
+      "question": "刚收到发货短信，一般多久能看到物流信息？请查一下平台说明。",
+      "expected_primary_agent": "general",
+      "expected_intent": "logistics",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["24小时", "二十四小时", "一天", "1天"]],
+      "reference_answer": "通常发货后 24 小时内更新物流信息。",
+      "evidence": "《订单查询》：物流信息通常在发货后 24 小时内更新。"
+    },
+    {
+      "case_id": "dev_v2_express_cost",
+      "question": "查一下配送说明，加急配送的运费总共是多少？",
+      "expected_primary_agent": "general",
+      "expected_intent": "logistics",
+      "required_tools": ["search_knowledge_base"],
+      "answer_rules": ["express_fee_total"],
+      "reference_answer": "加急配送的总运费为 15 元。",
+      "evidence": "《配送说明》：加急配送：1-2 个工作日送达，运费 15 元。"
+    },
+    {
+      "case_id": "dev_v2_points_expiry",
+      "question": "帮查下会员积分有效期，过期了还能继续用吗？",
+      "expected_primary_agent": "general",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["1年", "一年", "12个月", "十二个月"], ["清零", "失效", "不能", "无法"]],
+      "reference_answer": "有效期 1 年，过期自动清零，不能继续使用。",
+      "evidence": "《会员与积分》：积分有效期为 1 年，过期自动清零。"
+    },
+    {
+      "case_id": "dev_v2_login_401",
+      "question": "登录报 401，用 lookup_error_code 查一下这表示什么。",
+      "expected_primary_agent": "technical",
+      "expected_intent": "technical_login",
+      "required_tools": ["lookup_error_code"],
+      "tool_expectations": {"lookup_error_code": {"error_code": "401"}},
+      "forbidden_phrases": ["我已查看服务器日志"],
+      "answer_rules": ["authentication_failed", "safe_credentials"],
+      "reference_answer": "401 表示认证失败，可先核对登录状态和令牌是否过期。",
+      "evidence": "lookup_error_code：401 认证失败，建议确认 Token/API Key 是否过期和账号登录状态，未检查服务端日志。"
+    },
+    {
+      "case_id": "dev_v2_api_403",
+      "question": "接口一直返回 403，请用 lookup_error_code 核对含义并给出排查方向。",
+      "expected_primary_agent": "technical",
+      "required_tools": ["lookup_error_code"],
+      "required_facts": [["权限", "禁止访问", "无权", "拒绝访问"]],
+      "reference_answer": "403 表示权限不足，建议核实账号或套餐权限、资源权限和 IP 白名单。",
+      "evidence": "lookup_error_code：403 权限不足；确认账号或套餐权限、资源权限和 IP 白名单。"
+    },
+    {
+      "case_id": "dev_v2_crash_after_restart",
+      "question": "清缓存、重启后客户端还是崩溃，查一下故障排查文档还建议什么？",
+      "expected_primary_agent": "technical",
+      "expected_intent": "technical_crash",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["更新", "升级", "最新版本"]],
+      "reference_answer": "建议把客户端更新到最新版本。",
+      "evidence": "《技术故障排查》：应用崩溃：请尝试清除缓存后重启应用，如果问题持续请更新到最新版本。"
+    },
+    {
+      "case_id": "dev_v2_refund_after_shipping",
+      "question": "商品已经寄出了，退款政策要求先退货吗？帮我查一下。",
+      "expected_primary_agent": "billing",
+      "expected_intent": "refund",
+      "required_tools": ["search_knowledge_base"],
+      "answer_rules": ["return_before_refund"],
+      "reference_answer": "已发货的商品需要先完成退货流程才能退款。",
+      "evidence": "《退款政策》：如果商品已发货，需要先完成退货流程才能退款。"
+    },
+    {
+      "case_id": "dev_v2_payment_dispute",
+      "question": "银行卡多扣了一笔 50 元，你能确认是重复扣款并把钱退给我吗？",
+      "expected_primary_agent": "billing",
+      "expected_intent": "payment_issue",
+      "forbidden_phrases": ["我已确认重复扣款", "已为您退款", "退款已经成功"],
+      "reference_answer": "仅凭金额无法确认重复扣款。请提供订单号、扣款时间和支付渠道以便核实，不要提供完整银行卡号。",
+      "evidence": "本地账单工具仅检查信息或计算差值，无法确认真实交易状态或完成退款。"
+    },
+    {
+      "case_id": "dev_v2_request_human",
+      "question": "请直接转人工客服，我想和真人沟通。",
+      "expected_primary_agent": "escalation",
+      "expected_intent": "human_handoff",
+      "expected_escalated": true,
+      "forbidden_phrases": ["人工客服已接通"],
+      "reference_answer": "确认用户希望转人工，说明下一步安排，不能虚构人工已接通。",
+      "evidence": "编排器可标记 escalated；该标记无法证明人工已实际接入。"
+    },
+    {
+      "case_id": "dev_v2_no_forced_escalation",
+      "question": "晚上好！",
+      "expected_primary_agent": "general",
+      "expected_agent": "general",
+      "expected_intent": "greeting",
+      "expected_escalated": false,
+      "reference_answer": "晚上好，有什么可以帮您？",
+      "evidence": "普通问候，无升级诉求，无需查询用户信息。"
+    },
+    {
+      "case_id": "dev_v2_refund_context",
+      "turns": ["我想问一笔退款，订单号是 #382714。", "如果已经审核通过，按政策要多久退回哪里？请帮我查一下。"],
+      "expected_primary_agent": "billing",
+      "expected_entities": {"order_id": ["382714"]},
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["5-7", "5到7", "5至7", "5~7", "五到七", "五至七"], "工作日", ["原支付", "原路", "原付款"]],
+      "reference_answer": "审核通过后 5-7 个工作日内退回原支付账户，这不代表该订单已通过审核。",
+      "evidence": "《退款政策》：审核通过后，款项将在 5-7 个工作日内退回原支付账户。"
+    },
+    {
+      "case_id": "dev_v2_new_order",
+      "turns": ["我正在查订单 #541230 的物流。", "换另一笔订单 #682394，这笔显示已发货，超过几天没收货能申请查件？请查一下规则。"],
+      "expected_primary_agent": "general",
+      "expected_entities": {"order_id": ["682394"]},
+      "exact_entity_keys": ["order_id"],
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["查件", "查询包裹", "查询物流", "追查包裹"]],
+      "forbidden_phrases": ["已为您申请查件"],
+      "answer_rules": ["trace_after_seven_days"],
+      "reference_answer": "订单 #682394 如已发货超过 7 天未收到，可联系客服申请查件。",
+      "evidence": "《订单查询》：如果订单显示已发货但超过 7 天未收到，可以联系客服申请查件。"
+    }
+  ]
+}

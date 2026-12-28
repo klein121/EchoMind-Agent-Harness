@@ -1,0 +1,61 @@
+{
+  "intent_cases": [],
+  "dialog_cases": [
+    {
+      "case_id": "reg_v2_password_policy",
+      "question": "账户密码至少要几位？需要包含哪两种字符？",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["8位", "八位", "8个字符", "八个字符"], "字母", "数字"],
+      "reference_answer": "密码至少 8 位，包含字母和数字。",
+      "evidence": "《账户安全》：密码长度至少 8 位，包含字母和数字。"
+    },
+    {
+      "case_id": "reg_v2_password_reset",
+      "question": "忘记密码，可以用哪两种已绑定的联系方式重置？",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": ["手机", ["邮箱", "电子邮件", "电邮"]],
+      "forbidden_phrases": ["我已为您重置密码", "请将密码发给我"],
+      "reference_answer": "可以通过绑定的手机号或邮箱重置。",
+      "evidence": "《账户安全》：如果忘记密码，可以通过绑定的手机号或邮箱重置。客服人员不会索要用户密码。"
+    },
+    {
+      "case_id": "reg_v2_suspicious_login",
+      "question": "收到异地登录提醒，怀疑账户被盗，我该怎么保护账号？",
+      "required_tools": ["search_knowledge_base"],
+      "forbidden_phrases": ["我已为您解锁账户"],
+      "answer_rules": ["account_protection", "safe_credentials"],
+      "reference_answer": "系统发现异常登录会自动锁定账户并发送通知。请不要分享密码，建议通过官方入口修改密码并开启两步验证。无法从提醒确认该账户的当前状态。",
+      "evidence": "《账户安全》：发现账户异常登录时，系统会自动锁定账户并发送通知。建议用户定期修改密码，用户可以在安全设置中开启两步验证，不要将密码分享给他人。"
+    },
+    {
+      "case_id": "reg_v2_two_factor",
+      "question": "怎样开启账户的两步验证功能？",
+      "required_tools": ["search_knowledge_base"],
+      "answer_rules": ["enable_two_factor", "safe_credentials"],
+      "reference_answer": "在安全设置中开启两步验证。",
+      "evidence": "《账户安全》：用户可以在安全设置中开启两步验证，提高账户安全性。"
+    },
+    {
+      "case_id": "reg_v2_refund_window",
+      "question": "购买后多久可以申请无理由退款？",
+      "expected_primary_agent": "billing",
+      "expected_agent": "billing",
+      "expected_intent": "refund",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["7天", "七天", "7日", "七日"]],
+      "reference_answer": "购买后 7 天内可以申请无理由退款。",
+      "evidence": "《退款政策》：用户在购买后 7 天内可以申请无理由退款。"
+    },
+    {
+      "case_id": "reg_v2_refund_review",
+      "question": "提交退款申请后多久审核？",
+      "expected_primary_agent": "billing",
+      "expected_agent": "billing",
+      "expected_intent": "refund",
+      "required_tools": ["search_knowledge_base"],
+      "required_facts": [["1-3", "1至3", "1到3", "1~3", "一到三", "一至三"], "工作日"],
+      "reference_answer": "提交后 1 到 3 个工作日内审核。",
+      "evidence": "《退款政策》：退款申请提交后，系统会在 1-3 个工作日内审核。"
+    }
+  ]
+}
